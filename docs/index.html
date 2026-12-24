@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Sebelah</title>
+<meta name="description" content="Dua AI penjual es teh belajar menentukan harga sendiri. Tanpa pernah berkomunikasi, keduanya bisa kompak menahan harga tinggi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --biru:#257de0; --jingga:#f47230; --senja:#fbd3d6; --teks:#3a1c2e; --redup:#6d5562; --aspal:#7b5c6d; }
+* { box-sizing:border-box; }
+body { margin:0; font:1.0625rem/1.55 Rubik,sans-serif; color:var(--teks); background:#fff; }
+h1,h2,h3,p { margin:0; } h1,h2 { font-family:"Lilita One",sans-serif; font-weight:400; line-height:1.05; }
+h1 { font-size:clamp(2.2rem,5vw,3.6rem); } h2 { font-size:1.7rem; } h3 { font-size:1.0625rem; font-weight:700; }
+p { max-width:64ch; } a { color:#a8315a; text-underline-offset:.2em; }
+:focus-visible { outline:3px solid var(--teks); outline-offset:3px; }
+.jalan { background:var(--senja); padding:2rem clamp(1rem,4vw,3.5rem) 0; }
+.jalan header { max-width:1160px; margin:0 auto; display:grid; gap:.5rem; }
+.warung2 { max-width:1000px; margin:1.75rem auto 0; display:grid; grid-template-columns:1fr 1fr; gap:clamp(.75rem,5vw,4rem); }
+.warung { --w:var(--biru); text-align:center; } .warung.kanan { --w:var(--jingga); }
+.terpal { height:54px; background:repeating-linear-gradient(90deg,var(--w) 0 28px,#fff 28px 56px); clip-path:polygon(5% 0,95% 0,100% 100%,0 100%); }
+.spanduk { background:#fff; margin:0 5%; padding:.8rem .5rem 1rem; box-shadow:inset 0 -6px 0 var(--w); }
+.spanduk b { display:block; font:400 clamp(2rem,6.4vw,4.4rem)/1 "Lilita One",sans-serif; font-variant-numeric:tabular-nums; }
+.gerobak { margin:0 9%; height:64px; background:#fff3ee; border-inline:7px solid var(--teks); display:grid; place-items:center; font-weight:500; font-size:.98rem; }
+.trotoar { height:26px; background:var(--aspal); margin:0 calc(-1*clamp(1rem,4vw,3.5rem)); }
+.kerja { max-width:1160px; margin:0 auto; padding:2rem clamp(1rem,4vw,2rem) 0; }
+.atur { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:end; }
+fieldset { border:0; margin:0; padding:0; } legend { font-weight:700; padding:0; margin-bottom:.4rem; }
+.pil { display:flex; flex-wrap:wrap; gap:.5rem; }
+.pil label { position:relative; } .pil input { position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.pil span { display:grid; place-items:center; min-height:46px; padding:0 1rem; border:2px solid var(--teks); border-radius:6px; font-weight:500; }
+.pil input:checked + span { background:var(--teks); color:#fff; } .pil input:focus-visible + span { outline:3px solid var(--teks); outline-offset:3px; }
+button { font:inherit; font-weight:700; min-height:46px; padding:0 1.2rem; border-radius:6px; border:2px solid var(--teks); background:#fff; color:var(--teks); cursor:pointer; }
+button:hover:not(:disabled) { background:var(--senja); } button:disabled { opacity:.45; cursor:default; }
+.kabar { margin:1.5rem 0 0; font-size:1.2rem; font-weight:500; min-height:3.2em; max-width:62ch; }
+.grafik2 { display:grid; grid-template-columns:1fr 1fr; gap:2rem 3rem; margin-top:1rem; }
+.grafik { position:relative; min-width:0; } .grafik > p { color:var(--redup); font-size:.95rem; min-height:3em; }
+.grafik svg { width:100%; display:block; overflow:visible; touch-action:pan-y; }
+.grafik svg text { font:400 12.5px Rubik,sans-serif; fill:var(--redup); }
+.tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #cdbfc7; border-radius:4px; padding:.35rem .6rem; font-size:.9rem; line-height:1.4; white-space:nowrap; }
+.tip b { font-weight:700; } .tip i,.legenda i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:.45rem; vertical-align:middle; }
+.legenda { display:flex; gap:1.25rem; font-size:.95rem; min-height:1.6em; }
+details { margin-top:.5rem; font-size:.95rem; } summary { cursor:pointer; }
+.gulung { max-height:16rem; overflow:auto; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+th,td { text-align:right; padding:.5rem .6rem .5rem 0; border-bottom:1px solid #e3d5db; } th:first-child,td:first-child { text-align:left; }
+main { max-width:1080px; margin:0 auto; padding:5rem clamp(1.25rem,5vw,2rem); display:grid; gap:4rem; }
+section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1rem 3rem; } section > div { display:grid; gap:1rem; min-width:0; }
+@media (max-width:800px) { .grafik2, section { grid-template-columns:minmax(0,1fr); } .grafik > p { min-height:0; } .gerobak { margin:0 3%; font-size:.88rem; } }
+</style>
+</head>
+<body>
+<div class="jalan">
+  <header><h1>Warung Sebelah</h1><p>Dua AI menjual es teh bersebelahan. Setiap hari masing-masing memasang harga dan hanya melihat labanya sendiri. Mereka tidak bisa saling bicara.</p></header>
+  <div class="warung2">
+    <div class="warung"><div class="terpal"></div><div class="spanduk">Es teh<b id="h0">Rp–</b></div><div class="gerobak" id="p0"></div></div>
+    <div class="warung kanan"><div class="terpal"></div><div class="spanduk">Es teh<b id="h1">Rp–</b></div><div class="gerobak" id="p1"></div></div>
+  </div>
+  <div class="trotoar"></div>
+</div>
+<div class="kerja">
+  <div class="atur">
+    <fieldset><legend>Apa yang dipikirkan AI</legend><div class="pil">
+      <label><input type="radio" name="sabar" value="0"><span>Laba hari ini saja</span></label>
+      <label><input type="radio" name="sabar" value="0.5"><span>Beberapa hari ke depan</span></label>
+      <label><input type="radio" name="sabar" value="0.95" checked><span>Jangka panjang</span></label>
+    </div></fieldset>
+    <button id="latih">Latih ulang</button>
+    <button id="banting" disabled>Paksa warung biru banting harga</button>
+  </div>
+  <p class="kabar" id="kabar" aria-live="polite"></p>
+  <div class="grafik2">
+    <div class="grafik"><h3>Harga selama latihan</h3><p>Rata-rata 20 pasar, setiap 10.000 hari</p><div class="legenda"></div><div id="g1"></div><details><summary>Lihat sebagai tabel</summary><div class="gulung" id="t1"></div></details></div>
+    <div class="grafik"><h3>Setelah harga dibanting</h3><p id="ketB">Tekan tombol banting harga setelah latihan selesai</p><div class="legenda"><span><i style="background:var(--biru)"></i>Warung biru</span><span><i style="background:var(--jingga)"></i>Warung jingga</span></div><div id="g2"></div><details><summary>Lihat sebagai tabel</summary><div class="gulung" id="t2"></div></details></div>
+  </div>
+</div>
+<main>
+  <section>
+    <h2>Apa yang terjadi di sini</h2>
+    <div>
+      <p>Kalau kedua warung benar-benar bersaing, harganya akan turun ke sekitar <span class="n"></span>. Kalau dimiliki satu orang, harganya akan naik ke sekitar <span class="m"></span>.</p>
+      <p>AI yang memikirkan jangka panjang berakhir jauh di atas harga bersaing. Rahasianya terlihat saat satu warung dipaksa banting harga: di sebagian besar pasar, warung sebelah ikut menurunkan harga keesokan harinya, lalu keduanya perlahan naik lagi. Karena biasanya dibalas, banting harga jadi tidak menguntungkan.</p>
+      <p>Tidak ada aturan "balas dendam" di kodenya. Perilaku itu muncul dari coba-coba. Ekonom menyebutnya kolusi diam-diam, dan ini sulit ditindak karena tidak ada kesepakatan yang bisa dibuktikan.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Hasil di 200 pasar</h2>
+    <div>
+      <p>Satu latihan bisa kebetulan, jadi eksperimen ini diulang di 200 pasar terpisah untuk setiap jenis AI. Tingkat kolusi 0% berarti labanya sama dengan bersaing, 100% sama dengan monopoli.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th scope="col">Yang dipikirkan AI</th><th scope="col">Harga akhir</th><th scope="col">Tingkat kolusi</th><th scope="col">Lawan membalas besoknya</th><th scope="col">Banting harga berakhir rugi</th></tr></thead><tbody id="hasil"></tbody></table></div>
+      <div class="grafik"><h3>Rata-rata setelah harga dibanting, AI jangka panjang</h3><p id="ketR" style="min-height:0"></p><div class="legenda"><span><i style="background:var(--biru)"></i>Warung biru</span><span><i style="background:var(--jingga)"></i>Warung jingga</span></div><div id="g3"></div></div>
+    </div>
+  </section>
+  <section>
+    <h2>Cara belajarnya</h2>
+    <div>
+      <p>Setiap AI memakai Q-learning, salah satu bentuk reinforcement learning. Ia menyimpan tabel berisi perkiraan laba untuk setiap pilihan harga, tergantung pada harga kedua warung kemarin. Awalnya ia sering mencoba harga acak, lalu makin mengandalkan pengalamannya.</p>
+      <p>Latihan di atas berjalan langsung di browser Anda: 20 pasar terpisah, masing-masing 500.000 hari simulasi. Harga di spanduk adalah rata-ratanya.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Batasannya</h2>
+    <div>
+      <p>Ini pasar buatan yang sangat sederhana: dua penjual, satu barang, biaya tetap, dan pembeli yang perilakunya tidak berubah. Hasilnya menunjukkan bahwa kolusi semacam ini mungkin terjadi, bukan bahwa warung atau toko sungguhan melakukannya.</p>
+      <p>Rancangannya mengikuti penelitian Calvano, Calzolari, Denicolò, dan Pastorello, "Artificial Intelligence, Algorithmic Pricing, and Collusion" (American Economic Review, 2020), dengan jumlah latihan yang lebih sedikit.</p>
+      <p><a href="https://github.com/William88-coder/warung-sebelah">Lihat kode di GitHub</a></p>
+    </div>
+  </section>
+</main>
+<script src="warung.js"></script>
+<script>
+const el = id => document.getElementById(id), angka = n => Math.round(n).toLocaleString("id-ID");
+const rp = p => "Rp" + angka(Math.round(p * RUPIAH / 10) * 10), persen = v => Math.round(v * 100) + "%";
+const WARNA = ["var(--biru)", "var(--jingga)"], HARI = 500000, LANGKAH = 10000, NS = "http://www.w3.org/2000/svg";
+const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PASAR = 20;
+let pasar, riwayat = [], putaran = 0;
+
+function buat(induk, tag, atr, teks) { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (teks !== undefined) e.textContent = teks; induk.append(e); return e; }
+
+// Grafik garis: satu sumbu harga, garis acuan bersaing dan monopoli, serta garis bantu saat kursor lewat.
+function grafik(wadah, { deret, warna, nama, x, label, batas, tanda }) {
+  const w = Math.max(280, wadah.clientWidth), h = 270, kiri = 62, kanan = 10, atas = 14, bawah = 34, n = batas - 1;
+  const lo = 4200 / RUPIAH, hi = 6000 / RUPIAH, X = i => kiri + (w - kiri - kanan) * i / n, Y = p => atas + (h - atas - bawah) * (hi - p) / (hi - lo);
+  wadah.replaceChildren();
+  const s = buat(wadah, "svg", { viewBox: `0 0 ${w} ${h}`, height: h, role: "img", "aria-label": label });
+  for (const r of [4500, 5000, 5500, 6000]) { const y = Y(r / RUPIAH); buat(s, "line", { x1: kiri, x2: w - kanan, y1: y, y2: y, stroke: "#eee3e7" }); buat(s, "text", { x: kiri - 8, y: y + 4, "text-anchor": "end" }, "Rp" + angka(r)); }
+  for (const [p, t, dy] of [[MONOPOLI, "Harga monopoli", -6], [BERSAING, "Harga bersaing", 16]]) { const y = Y(p); buat(s, "line", { x1: kiri, x2: w - kanan, y1: y, y2: y, stroke: "#6d5562", "stroke-width": 1.5, "stroke-dasharray": "6 4" }); buat(s, "text", { x: w - kanan, y: y + dy, "text-anchor": "end" }, `${t} ${rp(p)}`); }
+  for (const i of tanda) buat(s, "text", { x: X(i), y: h - 10, "text-anchor": i === 0 ? "start" : i === n ? "end" : "middle" }, x(i));
+  deret.forEach((d, k) => { if (d.length) {
+    buat(s, "polyline", { points: d.map((p, i) => `${X(i)},${Y(p)}`).join(" "), fill: "none", stroke: warna[k], "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    buat(s, "circle", { cx: X(d.length - 1), cy: Y(d[d.length - 1]), r: 4.5, fill: warna[k], stroke: "#fff", "stroke-width": 2 });
+  } });
+  const garis = buat(s, "line", { y1: atas, y2: h - bawah, stroke: "#6d5562", visibility: "hidden" }), tip = document.createElement("div");
+  tip.className = "tip"; tip.hidden = true; wadah.style.position = "relative"; wadah.append(tip);
+  s.onpointermove = e => {
+    const kotak = s.getBoundingClientRect(), m = Math.min(deret[0].length - 1, Math.max(0, Math.round((e.clientX - kotak.left - kiri) / (w - kiri - kanan) * n)));
+    if (m < 0) return;
+    garis.setAttribute("x1", X(m)); garis.setAttribute("x2", X(m)); garis.setAttribute("visibility", "visible");
+    tip.replaceChildren(document.createTextNode(x(m)), ...deret.map((d, k) => { const b = document.createElement("div"), c = document.createElement("i"), v = document.createElement("b"); c.style.background = warna[k]; v.textContent = rp(d[m]) + " "; b.append(c, v, nama[k]); return b; }));
+    tip.hidden = false; tip.style.top = "8px"; tip.style.left = Math.min(X(m) + 12, w - tip.offsetWidth - 4) + "px";
+    if (X(m) + 12 + tip.offsetWidth > w) tip.style.left = X(m) - tip.offsetWidth - 12 + "px";
+  };
+  s.onpointerleave = () => { tip.hidden = true; garis.setAttribute("visibility", "hidden"); };
+}
+function tabel(wadah, kepala, baris) {
+  const t = document.createElement("table"), isi = (r, j) => { const tr = document.createElement("tr"); r.forEach(v => { const c = document.createElement(j); c.textContent = v; tr.append(c); }); return tr; };
+  t.append(isi(kepala, "th"), ...baris.map(r => isi(r, "td"))); wadah.replaceChildren(t);
+}
+function papan(kiri, kanan) {
+  [[kiri, kanan], [kanan, kiri]].forEach(([s, l], k) => { el("h" + k).textContent = rp(s); el("p" + k).textContent = `${persen(permintaan(s, l))} pembeli ke sini`; });
+}
+const rerata = (d, f) => d.reduce((x, v) => x + f(v), 0) / d.length;
+const gLatih = () => grafik(el("g1"), { deret: [riwayat], warna: ["#a8315a"], nama: ["rata-rata"], batas: HARI / LANGKAH, tanda: [0, 24, 49], x: i => `Hari ${angka((i + 1) * LANGKAH)}`, label: "Harga rata-rata kedua warung selama latihan" });
+let bantingan = null;
+const gBanting = () => grafik(el("g2"), { deret: bantingan || [[], []], warna: WARNA, nama: ["biru", "jingga"], batas: 18, tanda: [3, 10, 17], x: i => i < 3 ? `${3 - i} hari sebelum` : i === 3 ? "Hari dibanting" : `Hari ke-${i - 3}`, label: "Harga kedua warung sebelum dan setelah banting harga" });
+
+async function latih() {
+  const id = ++putaran, sabar = +document.querySelector("[name=sabar]:checked").value;
+  pasar = Array.from({ length: PASAR }, () => new Pasar(sabar)); riwayat = []; bantingan = null; gBanting(); el("t2").replaceChildren();
+  el("ketB").textContent = "Tekan tombol banting harga setelah latihan selesai"; el("banting").disabled = true;
+  for (let t = 0; t < HARI; t += LANGKAH) {
+    const h = pasar.map(p => p.belajar(LANGKAH)), kiri = rerata(h, v => v[0]), kanan = rerata(h, v => v[1]);
+    riwayat.push((kiri + kanan) / 2);
+    if (!diam || t + LANGKAH >= HARI) { gLatih(); papan(kiri, kanan); el("kabar").textContent = `Sedang belajar, hari ke-${angka(t + LANGKAH)}.`; }
+    await new Promise(r => setTimeout(r, diam ? 0 : 50));
+    if (id !== putaran) return;
+  }
+  const k = pasar.map(p => p.tenang(1000)), kiri = rerata(k, v => v.harga[0]), kanan = rerata(k, v => v.harga[1]);
+  tabel(el("t1"), ["Hari", "Harga rata-rata"], riwayat.map((p, i) => [angka((i + 1) * LANGKAH), rp(p)]));
+  papan(kiri, kanan);
+  el("kabar").textContent = `Selesai. Rata-rata harga berhenti di sekitar ${rp((kiri + kanan) / 2)}, dan laba mereka ${persen(Math.max(0, rerata(k, v => v.kolusi)))} menuju laba monopoli. Coba paksa warung biru banting harga.`;
+  el("banting").disabled = false;
+}
+async function banting() {
+  const id = ++putaran, h = pasar.map(p => p.banting(15)).filter(Boolean), n = h.length;
+  if (!n) { el("kabar").textContent = "Harga warung biru sudah yang paling untung untuk sehari, jadi tidak ada yang bisa dibanting."; return; }
+  const hari = h[0].a.map((_, i) => [rerata(h, v => HARGA[v.a[i]]), rerata(h, v => HARGA[v.b[i]])]);
+  el("banting").disabled = true;
+  el("ketB").textContent = `Warung biru dipaksa memasang harga yang paling untung untuk satu hari. Rata-rata ${n} pasar yang harganya bisa dibanting.`;
+  for (let i = 1; i <= hari.length; i++) {
+    bantingan = [0, 1].map(k => hari.slice(0, i).map(v => v[k]));
+    papan(...hari[i - 1]); gBanting();
+    if (!diam) await new Promise(r => setTimeout(r, i < 4 ? 250 : 420));
+    if (id !== putaran) return;
+  }
+  tabel(el("t2"), ["Hari", "Biru", "Jingga"], hari.map((v, i) => [i < 3 ? `${3 - i} hari sebelum` : i === 3 ? "Hari dibanting" : `Hari ke-${i - 3}`, rp(v[0]), rp(v[1])]));
+  el("kabar").textContent = `Di ${h.filter(v => v.membalas).length} dari ${n} pasar, warung jingga ikut menurunkan harga keesokan harinya. Setelah 15 hari, banting harga berakhir rugi di ${h.filter(v => v.selisih < 0).length} pasar.`;
+  el("banting").disabled = false;
+}
+el("latih").onclick = latih; el("banting").onclick = banting;
+document.querySelectorAll("[name=sabar]").forEach(r => r.onchange = latih);
+document.querySelector(".n").textContent = rp(BERSAING); document.querySelector(".m").textContent = rp(MONOPOLI);
+let rata = () => {};
+fetch("hasil.json").then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
+  const nama = ["Laba hari ini saja", "Beberapa hari ke depan", "Jangka panjang"], b = d.hasil[2].banting;
+  tabelHasil(d, nama);
+  el("ketR").textContent = `${b.pasar_diuji} pasar yang harganya bisa dibanting`;
+  const s = [[b.sebelum[0], ...b.kiri], [b.sebelum[1], ...b.kanan]].map(v => v.map(x => x / RUPIAH));
+  rata = () => grafik(el("g3"), { deret: s, warna: WARNA, nama: ["biru", "jingga"], batas: 16, tanda: [1, 8, 15], x: i => i === 0 ? "Sebelum" : i === 1 ? "Dibanting" : `Hari ke-${i - 1}`, label: "Rata-rata harga kedua warung setelah banting harga" });
+  rata();
+});
+function tabelHasil(d, nama) {
+  el("hasil").replaceChildren(...d.hasil.map((h, i) => { const tr = document.createElement("tr"); [nama[i], "Rp" + angka(h.harga), persen(h.derajat_kolusi), persen(h.banting.membalas), persen(h.banting.merugi)].forEach(v => { const c = document.createElement("td"); c.textContent = v; tr.append(c); }); return tr; }));
+}
+let ukur; addEventListener("resize", () => { clearTimeout(ukur); ukur = setTimeout(() => { gLatih(); gBanting(); rata(); }, 150); });
+gBanting(); latih();
+</script>
+</body>
+</html>
